@@ -63,6 +63,7 @@ namespace apiSegurosCelestial.Services
                 parametros.Add(new SqlParameter { ParameterName = "@Nombre", SqlDbType = SqlDbType.VarChar, Value = usuario.Nombre });
                 parametros.Add(new SqlParameter { ParameterName = "@Correo", SqlDbType = SqlDbType.VarChar, Value = usuario.Correo });
                 parametros.Add(new SqlParameter { ParameterName = "@Password", SqlDbType = SqlDbType.VarChar, Value = usuario.Password });
+                parametros.Add(new SqlParameter { ParameterName = "@pPerfil", SqlDbType = SqlDbType.Int, Value = usuario.IdPerfil });
                 DataSet ds = dac.Fill("InsertUsuario", parametros);
                 if (ds.Tables.Count > 0)
                 {

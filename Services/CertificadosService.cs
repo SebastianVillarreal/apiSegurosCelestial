@@ -224,6 +224,66 @@ namespace apiSegurosCelestial.Services
             return lista;
         }
 
+        public List<ServicioFunerarioModel> GetAllServiciosFunerarios(DateTime? fechaInicial, DateTime? fechaFinal, string busqueda)
+        {
+            ArrayList parametros = new ArrayList();
+            ConexionDataAccess dac = new ConexionDataAccess(connection);
+            var lista = new List<ServicioFunerarioModel>();
+
+            parametros.Add(new SqlParameter
+            {
+                ParameterName = "@pFechaInicial",
+                SqlDbType = SqlDbType.Date,
+                Value = fechaInicial.HasValue ? (object)fechaInicial.Value.Date : DBNull.Value
+            });
+            parametros.Add(new SqlParameter
+            {
+                ParameterName = "@pFechaFinal",
+                SqlDbType = SqlDbType.Date,
+                Value = fechaFinal.HasValue ? (object)fechaFinal.Value.Date : DBNull.Value
+            });
+            parametros.Add(new SqlParameter
+            {
+                ParameterName = "@pBusqueda",
+                SqlDbType = SqlDbType.NVarChar,
+                Value = string.IsNullOrWhiteSpace(busqueda) ? DBNull.Value : (object)busqueda.Trim()
+            });
+
+            try
+            {
+                DataSet ds = dac.Fill("FUN_ServiciosFunerarios_GetAll", parametros);
+                if (ds.Tables.Count > 0)
+                {
+                    foreach (DataRow dr in ds.Tables[0].Rows)
+                    {
+                        lista.Add(new ServicioFunerarioModel
+                        {
+                            Id = SafeInt(dr["Id"]),
+                            FallecidoNombre = SafeString(dr["FallecidoNombre"]),
+                            FallecidoEdad = SafeNullableInt(dr["FallecidoEdad"]),
+                            FallecidoFechaDefuncion = SafeNullableDate(dr["FallecidoFechaDefuncion"]),
+                            ResponsableNombre = SafeString(dr["ResponsableNombre"]),
+                            ResponsableTelefono = SafeString(dr["ResponsableTelefono"]),
+                            FechaServicio = SafeNullableDate(dr["FechaServicio"]),
+                            HoraServicio = SafeNullableTime(dr["HoraServicio"]),
+                            TipoServicio = SafeString(dr["TipoServicio"]),
+                            CostoTotal = SafeDecimal(dr["CostoTotal"]),
+                            Anticipo = SafeDecimal(dr["Anticipo"]),
+                            Saldo = SafeDecimal(dr["Saldo"]),
+                            FormaPago = SafeString(dr["FormaPago"]),
+                            FechaRegistro = SafeString(dr["FechaRegistro"])
+                        });
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+
+            return lista;
+        }
+
         public List<CertificadoModel> GetAllCertificados()
         {
             ConexionDataAccess dac = new ConexionDataAccess(connection);

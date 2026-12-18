@@ -103,6 +103,32 @@ namespace marcatel_api.Controllers
             return new JsonResult(objectResponse);
         }
 
+        [HttpGet("GetAllServiciosFunerarios")]
+        public JsonResult GetAllServiciosFunerarios([FromQuery] DateTime? pFechaInicial, [FromQuery] DateTime? pFechaFinal, [FromQuery] string pBusqueda)
+        {
+            var objectResponse = Helper.GetStructResponse();
+            try
+            {
+                var serviciosResponse = _certificadosService.GetAllServiciosFunerarios(pFechaInicial, pFechaFinal, pBusqueda);
+
+                objectResponse.StatusCode = (int)HttpStatusCode.OK;
+                objectResponse.success = true;
+                objectResponse.message = "Proceso completado con éxito";
+
+                objectResponse.response = new
+                {
+                    data = serviciosResponse
+                };
+            }
+            catch (System.Exception ex)
+            {
+                Console.Write(ex.Message);
+                throw;
+            }
+
+            return new JsonResult(objectResponse);
+        }
+
         [HttpGet("GetAllCertificados")]
         public JsonResult GetAllCertificados()
         {
